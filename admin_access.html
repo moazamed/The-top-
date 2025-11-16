@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Unlock Students</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background:#f4f6fb; padding:20px; }
+    .card { background:#fff; max-width:900px; margin:20px auto; padding:18px; border-radius:10px; box-shadow:0 6px 18px rgba(15,23,42,0.08); }
+    h1 { color:#0f172a; margin-bottom:12px; }
+    input, select, button { padding:10px; border-radius:8px; border:1px solid #d1d5db; font-size:14px; }
+    button { cursor:pointer; background:#2563eb; color:#fff; border:none; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th,td { padding:8px 10px; border-bottom:1px solid #eef2ff; text-align:left; }
+    .paid { color:green; font-weight:700; }
+    .notpaid { color:#c026d3; font-weight:700; }
+    .actions button { margin-right:6px; }
+    .search-row { display:flex; gap:8px; align-items:center; }
+    .note { font-size:13px; color:#666; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Admin — Unlock Students (سرّي)</h1>
+
+    <div class="search-row">
+      <input id="filterPhone" placeholder="Filter by phone (e.g. 0112...)" />
+      <select id="filterGrade">
+        <option value="">All grades</option>
+        <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+        <option>Prep 1</option><option>Prep 2</option><option>Prep 3</option>
+        <option>Sec 1</option><option>Sec 2</option><option>Sec 3</option>
+      </select>
+      <button onclick="renderUsers()">Filter / Refresh</button>
+      <button onclick="clearPaidFlags()" style="background:#ef4444">Reset Paid Flags</button>
+    </div>
+
+    <p class="note">هنا تقدر تشوف كل المسجلين وتفعل لأي منهم سنة (تأكد من الدفع قبل التفعيل)</p>
+
+    <table id="usersTable">
+      <thead>
+        <tr><th>Username</th><th>Phone</th><th>Grade</th><th>Paid</th><th>Actions</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+  </div>
+
+<script>
+  function getUsers(){ try{ return JSON.parse(localStorage.getItem('users')||'[]'); }catch(e){ return []; } }
+  function saveUsers(arr){ localStorage.setItem('users', JSON.stringify(arr)); }
+
+  function renderUsers(){
+    const tbody = document.querySelector('#usersTable tbody');
+    tbody.innerHTML = '';
+    const users = getUsers();
+
+    const phoneFilter = document.getElementById('filterPhone').value.trim();
+    const gradeFilter = document.getElementById('filterGrade').value;
+
+    users.forEach((u, idx) => {
+      if (phoneFilter && !u.phone.includes(phoneFilter)) return;
+      if (gradeFilter && u.grade !== gradeFilter) return;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${escapeHtml(u.username)}</td>
+        <td>${escapeHtml(u.phone)}</td>
+        <td>${escapeHtml(u.grade)}</td>
+        <td>${u.paid ? '<span class="paid">Paid</span>' : '<span class="notpaid">Locked</span>'}</td>
+        <td class="actions">
+          ${u.paid ? `<button onclick="revoke(${idx})" style="background:#f97316">Revoke</button>` : `<button onclick="unlock(${idx})">Unlock</button>`}
+          <button onclick="deleteUser(${idx})" style="background:#ef4444">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    if (tbody.children.length === 0) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td colspan="5" style="text-align:center; color:#666">No users found</td>`;
+      tbody.appendChild(tr);
+    }
+  }
+
+  function unlock(index) {
+    const users = getUsers();
+    if (!users[index]) return alert('User not found');
+    if (!confirm('Are you sure you want to unlock this student (grant access to chosen grade)?')) return;
+    users[index].paid = true;
+    saveUsers(users);
+    alert('✔ Student unlocked. He can now access the grade.');
+    renderUsers();
+  }
+
+  function revoke(index) {
+    const users = getUsers();
+    if (!users[index]) return alert('User not found');
+    if (!confirm('Revoke access for this student?')) return;
+    users[index].paid = false;
+    saveUsers(users);
+    renderUsers();
+  }
+
+  function deleteUser(index) {
+    const users = getUsers();
+    if (!users[index]) return;
+    if (!confirm('Delete this user permanently?')) return;
+    users.splice(index,1);
+    saveUsers(users);
+    renderUsers();
+  }
+
+  function clearPaidFlags() {
+    if (!confirm('Reset all paid flags to false?')) return;
+    const users = getUsers();
+    users.forEach(u=>u.paid=false);
+    saveUsers(users);
+    renderUsers();
+  }
+
+  function escapeHtml(text) {
+    if (!text) return '';
+    return text.replace(/[&<>"'`=\/]/g, function(s){ return '&#'+s.charCodeAt(0)+';'; });
+  }
+
+  // initial render
+  renderUsers();
+</script>
+<script>
+  function approveStudent() {
+    const phone = document.getElementById("student_phone").value;
+
+    // For demo only: you can add a list of students in localStorage
+    const savedPhone = localStorage.getItem("phone");
+
+    if (phone === savedPhone) {
+      localStorage.setItem("student_status", "approved");
+      alert("Student approved successfully!");
+    } else {
+      alert("Student not found!");
+    }
+  }
+</script>
+
+</body>
+</html>

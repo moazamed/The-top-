@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The top / منصة القمة</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+<style>
+
+/* ---------- THEME COLORS ---------- */
+:root {
+  --primary: #2563eb;
+  --secondary: #60a5fa;
+  --accent: #fbbf24;
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --dark-bg: #1e293b;
+  --dark-text: #0f172a;
+  --input-border: #cbd5e1;
+  --btn-bg: var(--primary);
+  --btn-bg-hover: var(--accent);
+  --btn-text: #fff;
+}
+
+/* Reset & basic */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--dark-text);
+  direction: rtl;
+  text-align: right;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; color: var(--accent); }
+ul {
+  padding-right: 18px;
+  list-style-type: disc;
+  color: var(--muted);
+}
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 30px;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  background-color: var(--bg);
+  font-size: 16px;
+  box-shadow: var(--shadow);
+}
+
+nav img.logo {
+  height: 55px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+nav ul {
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  list-style: none;
+  align-items: center;
+  color: var(--dark-text);
+}
+
+nav ul a {
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+nav ul a:hover {
+  color: var(--primary);
+}
+
+/* Search + button */
+.nav-search {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  direction: rtl;
+}
+
+.nav-search input[type="search"] {
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px 0 0 10px;
+  outline: none;
+  width: 200px;
+  direction: rtl;
+  text-align: right;
+  color: var(--dark-text);
+  background-color: var(--card);
+  transition: border-color 0.3s ease;
+}
+
+.nav-search input[type="search"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 5px var(--primary);
+}
+
+.nav-search button {
+  background-color: var(--btn-bg);
+  border: none;
+  color: var(--btn-text);
+  font-weight: bold;
+  padding: 11px 25px;
+  border-radius: 0 10px 10px 0;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-search button:hover {
+  background-color: var(--btn-bg-hover);
+  color: var(--dark-bg);
+}
+
+.nav-search input::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ⭐ Premium Start Now Button (موجود لو عايز تستخدمه بعدين، لكن غير ظاهر الآن) */
+.start-now-pro {
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+.start-now-pro:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5);
+  background: linear-gradient(135deg, #1e4fd1, #4f93ff);
+}
+.start-now-pro:active { transform: scale(0.96); }
+
+/* Main hero section */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 45px;
+  margin-top: 40px;
+  background-color: var(--card);
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.hero-left img {
+  max-width: 470px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgb(37 99 235 / 0.4);
+}
+
+.hero-right {
+  max-width: 600px;
+  color: var(--dark-text);
+}
+
+.hero-right h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+
+.hero-right h1 span {
+  color: var(--primary);
+}
+
+.hero-right p {
+  font-weight: 500;
+  font-size: 1.1rem;
+  margin: 0 0 30px;
+  color: var(--muted);
+}
+
+.hero-right button {
+  cursor: pointer;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 16px rgb(37 99 235 / 0.4);
+}
+
+.hero-right button:hover {
+  background-color: var(--btn-bg-hover);
+  color: var(--dark-bg);
+  box-shadow: 0 6px 24px rgb(251 191 36 / 0.7);
+}
+
+/* Features */
+.features-title {
+  text-align: center;
+  margin: 70px 0 40px;
+  font-weight: 600;
+  font-size: 1.8rem;
+  color: var(--dark-text);
+}
+
+.features-container {
+  display: flex;
+  justify-content: space-around;
+  max-width: 900px;
+  margin: 0 auto 70px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.feature {
+  text-align: center;
+  width: 140px;
+  cursor: default;
+}
+
+.feature-circle {
+  border-radius: 50%;
+  padding: 15px;
+  background-color: var(--card);
+  box-shadow: var(--shadow);
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.feature:hover .feature-circle {
+  background-color: var(--primary);
+  color: var(--btn-text);
+  box-shadow: 0 0 20px var(--primary);
+}
+
+.feature-text {
+  font-size: 15px;
+  color: var(--dark-text);
+  font-weight: 600;
+}
+
+/* About section */
+.about-section {
+  display: flex;
+  max-width: 1150px;
+  margin: 0 auto 80px;
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 40px 30px;
+}
+
+.about-left img {
+  width: 100%;
+  max-width: 470px;
+  border-radius: 12px;
+  box-shadow: 0 4px 17px rgb(37 99 235 / 0.3);
+}
+
+.about-right h3 {
+  font-weight: 700;
+  margin-bottom: 1.6rem;
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+.about-right ul li::before {
+  content: "✅ ";
+}
+
+/* Contact */
+#contact {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  background-color: #25d366;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.whatsapp-link:hover {
+  background-color: #1ebe5b;
+}
+
+.whatsapp-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+}
+
+/* Footer */
+footer {
+  background-color: var(--dark-bg);
+  color: var(--muted);
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .hero-left img, .about-left img {
+    max-width: 90vw;
+  }
+
+  .about-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .features-container {
+    justify-content: center;
+  }
+
+  .nav-search input[type="search"] {
+    width: 170px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="container" role="navigation" aria-label="Main navigation">
+
+  <!-- ❌ (تم حذف زر Start Now الأول) -->
+
+  <img src="photos/Screenshot 2025-11-11 032034.png" alt="Logo" class="logo" />
+
+  <ul>
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </ul>
+
+  <form class="nav-search" role="search" aria-label="بحث"
+    onsubmit="event.preventDefault(); window.open('platform.html', '_blank');">
+    <input type="search" placeholder="ماذا تريد أن تتعلم ؟" aria-label="ماذا تريد أن تتعلم ؟" name="search" />
+    <button type="submit" aria-label="Start now">Start now</button>
+  </form>
+
+</nav>
+
+<!-- Hero -->
+<main class="container hero" role="main">
+  <div class="hero-left">
+    <img src="https://i.postimg.cc/KzcshXfS/01.png" alt="Main image" />
+  </div>
+
+  <div class="hero-right">
+    <h1>أهلاً بك في <span>منصة</span> <br />القمة / The Top</h1>
+    <p>تحت إشراف مستر محمود حجازي</p>
+    <button type="button" aria-label="ازاي تشترك" onclick="window.location.href='ازاي تشترك.html'">
+      ازاي تشتـرك
+    </button>
+  </div>
+</main>
+
+<!-- Features -->
+<section class="container">
+  <h2 class="features-title">The Top / ليه تنضم لمنصة القمة</h2>
+
+  <div class="features-container">
+    <div class="feature">
+      <div class="feature-circle"><i class="fa-regular fa-clock"></i></div>
+      <span class="feature-text">امتحان لكل درس</span>
+    </div>
+
+    <div class="feature">
+      <div class="feature-circle"><i class="fa-solid fa-book-open"></i></div>
+      <span class="feature-text">ملازمة لكل درس</span>
+    </div>
+
+    <div class="feature">
+      <div class="feature-circle"><i classfa-solid fa-graduation-cap></i></div>
+      <span class="feature-text">هتفرقش الإمتحان</span>
+    </div>
+
+    <div class="feature">
+      <div class="feature-circle"><i class="fa-solid fa-video"></i></div>
+      <span class="feature-text">فيديوهات 4K</span>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="container about-section" aria-labelledby="about-title">
+
+  <div class="about-left">
+    <img src="photos/mr mahmoud.png" alt="الاستاذ محمود حجازي"/>
+  </div>
+
+  <div class="about-right">
+    <h3 id="about-title">The Top / اهلاً بك في منصة القمة</h3>
+    <p>تحت إشراف "<strong>محمود حجازي</strong>"</p>
+
+    <ul>
+      <li>ملازم</li>
+      <li>شرح وحل أسئلة</li>
+      <li>متابعة أونلاين</li>
+      <li>مذاكرة ممتعة</li>
+    </ul>
+  </div>
+</section>
+
+<!-- English About -->
+<section id="about">
+  <h2>About the Platform</h2>
+  <p>
+    Our English Learning Platform offers interactive lessons, videos, and quizzes
+    designed for students from Grade 4 to Grade 10. We help learners improve grammar,
+    vocabulary, and reading comprehension in a fun and structured way. Learn at your
+    own pace and grow your English skills confidently!
+  </p>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>📧 Email: support@englishlearning.com</p>
+  <p>📞 Phone: +20 1112970189</p>
+
+  <p>
+    💬 WhatsApp:
+    <a href="https://wa.me/201112970189" target="_blank" class="whatsapp-link">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+           alt="WhatsApp" class="whatsapp-icon">
+      Chat with us
+    </a>
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 English Learning Platform | All rights reserved</p>
+</footer>
+
+</body>
+</html>

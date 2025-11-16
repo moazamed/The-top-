@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ازاي تشترك | منصة القمة / The Top</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --accent: #fbbf24;
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--card);
+      padding: 15px 25px;
+      box-shadow: var(--shadow);
+    }
+
+    nav img.logo {
+      height: 55px;
+      border-radius: 6px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul a {
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-search input {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .nav-search button {
+      padding: 10px 20px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* ---------------- HEADER ---------------- */
+    header {
+      background-color: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      background-color: var(--card);
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      line-height: 1.8;
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-top: 25px;
+      font-size: 1.4rem;
+      border-right: 4px solid var(--accent);
+      padding-right: 10px;
+    }
+
+    ul {
+      margin: 10px 0 20px 0;
+      padding-right: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .price-box {
+      background: #eef2ff;
+      border-right: 5px solid var(--primary);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .instapay {
+      background: #fff7e6;
+      border-right: 5px solid var(--accent);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .instapay strong {
+      color: var(--primary);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    .contact {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ⭐ NAVBAR (Final merged version) -->
+  <nav class="container" role="navigation" aria-label="Main navigation">
+
+    <!-- Logo -->
+    <img src="photos/Screenshot 2025-11-11 032034.png" alt="Logo" class="logo" />
+
+    <!-- Menu -->
+    <ul>
+      <a href="#">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </ul>
+
+    <!-- Search + Start now -->
+    <form class="nav-search" role="search"
+      onsubmit="event.preventDefault(); window.open('platform.html', '_blank');">
+      <input type="search" placeholder="ماذا تريد أن تتعلم ؟" />
+      <button type="submit">Start now</button>
+    </form>
+
+  </nav>
+
+  <header>ازاي تسجل عالمنصة ✨</header>
+
+  <main>
+    <h2>خطوات التسجيل ✌️</h2>
+    <ul>
+      <li>اضغط <span class="highlight">Start now</span> (فوق يسار الصفحة).</li>
+      <li>اختر <span class="highlight">sign_up</span> واملأ البيانات التالية:</li>
+      <ul>
+        <li>اسمك: عربي أو إنجليزي.</li>
+        <li>الايميل الخاص بك</li>
+        <li>رقم تليفونك: بالأرقام الإنجليزية (01...)</li>
+        <li>الصف الدراسي.</li>
+        <li>الباسورد = رقم موبايلك (أفضل خيار).</li>
+      </ul>
+      <li>هتظهر رسالة: <strong>Account created successfully!</strong></li>
+    </ul>
+
+    <p>🎉 أهلاً بك في <strong>The top / منصة القمة</strong> 🫡</p>
+
+    <h2>الاشتراك 💳</h2>
+
+    <div class="price-box">
+      <p>الترم كامل: <strong>300 جنيه</strong></p>
+    </div>
+
+    <p>ادفع عن طريق إنستاباي:</p>
+
+    <div class="instapay">
+      <p><strong>الحساب الأول:</strong><br>
+        → <strong>https://ipn.eg/S/mahmoud.mamdouh970189/instapay/5bvMJP</strong>
+      </p>
+
+      <img src="photos/WhatsApp Image 2025-11-13 at 11.55.25 PM.jpeg"
+           style="width: 250px; display: block; margin: 15px auto; border-radius: 12px;">
+
+      <p style="text-align:center; font-weight:bold;">
+        mahmoud.mamdouh970189@instapay
+      </p>
+    </div>
+
+    <p>📌 خد لقطة شاشة للتحويل وابعتها واتساب:
+      <a href="https://wa.me/201112970189" target="_blank">01112970189</a>
+    </p>
+
+    <div class="contact">
+      <p>للمساعدة:
+        <a href="https://wa.me/01064438420" target="_blank">01064438420</a>
+      </p>
+    </div>
+
+  </main>
+
+  <footer>© 2026 منصة القمة / The Top | جميع الحقوق محفوظة</footer>
+
+</body>
+</html>
